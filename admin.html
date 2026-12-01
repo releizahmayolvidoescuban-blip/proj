@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Equipment Borrowing System - Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F3EBDD;
+            color: #3F4A36;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #596B43;
+            color: #FFFDF7;
+            padding: 25px 8%;
+        }
+
+        header h1 {
+            margin-bottom: 18px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background-color: #FFFDF7;
+            color: #596B43;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+            top: 10px;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #FFFDF7;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background-color: #849B68;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        section {
+            background-color: #FFFDF7;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(63, 74, 54, 0.10);
+        }
+
+        h2 {
+            color: #596B43;
+            margin-bottom: 20px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: #E8EEDC;
+            padding: 25px;
+            text-align: center;
+            border-radius: 9px;
+        }
+
+        .stat-card h3 {
+            color: #596B43;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        caption {
+            text-align: left;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #596B43;
+        }
+
+        th,
+        td {
+            border: 1px solid #B9C5A5;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #E8EEDC;
+            color: #596B43;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #FAF6ED;
+        }
+
+        .request-actions { white-space: nowrap; }
+        .request-actions button {
+            border: 0; border-radius: 5px; padding: 8px 11px;
+            color: #fff; font-weight: 700; cursor: pointer; margin: 2px;
+        }
+        .approve-request { background: #2f7d4a; }
+        .reject-request { background: #a94442; }
+        .return-request { background: #2f6fb5; }
+        .request-actions button:disabled { opacity: .45; cursor: not-allowed; }
+        .request-actions button:focus, a:focus {
+            outline: 3px solid #D8B66A;
+            outline-offset: 3px;
+        }
+
+        footer {
+            background-color: #596B43;
+            color: #FFFDF7;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 700px) {
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="interactive.css">
+<link rel="stylesheet" href="redesign.css"><link rel="stylesheet" href="theme.css">
+</head>
+
+<body class="theme">
+
+    <header>
+
+        <h1>Admin Dashboard</h1>
+
+        <a href="#main-content" class="skip-link">
+            Skip to main content
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="equipment.html">Equipment</a></li>
+                <li><a href="admin.html">Borrowing List</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <section>
+
+            <h2>Dashboard Overview</h2>
+
+            <div class="dashboard">
+
+                <article class="stat-card">
+
+                    <h3>3</h3>
+
+                    <p>Total Equipment</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <h3>3</h3>
+
+                    <p>Available</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <h3>2</h3>
+
+                    <p>Borrowing Requests</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section>
+
+            <h2>Student Borrowing List</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <caption>
+                        Student equipment borrowing requests
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Student</th>
+                            <th scope="col">Student ID</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Equipment</th>
+                            <th scope="col">Borrow Date</th>
+                            <th scope="col">Return Date</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            &copy; 2026 Equipment Borrowing System
+        </p>
+
+    </footer>
+
+<script src="script.js"></script>
+</body>
+
+</html>

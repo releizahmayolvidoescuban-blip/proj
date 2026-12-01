@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Equipment Borrowing System - Borrowing Request</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F3EBDD;
+            color: #3F4A36;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #596B43;
+            color: #FFFDF7;
+            padding: 25px 8%;
+        }
+
+        header h1 {
+            margin-bottom: 18px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background-color: #FFFDF7;
+            color: #596B43;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+            top: 10px;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #FFFDF7;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background-color: #849B68;
+        }
+
+        main {
+            max-width: 750px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        section {
+            background-color: #FFFDF7;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(63, 74, 54, 0.10);
+        }
+
+        h2 {
+            color: #596B43;
+            margin-bottom: 10px;
+        }
+
+        .instruction {
+            margin-bottom: 25px;
+        }
+
+        fieldset {
+            border: 1px solid #B9C5A5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        legend {
+            color: #596B43;
+            font-weight: bold;
+            padding: 0 8px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #AAB59A;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            background-color: #FFFEFA;
+            color: #3F4A36;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus,
+        button:focus {
+            outline: 3px solid #D8B66A;
+            outline-offset: 3px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .submit {
+            background-color: #6B7D52;
+            color: #FFFDF7;
+        }
+
+        .submit:hover {
+            background-color: #3F4A36;
+        }
+
+        .reset {
+            background-color: #E3D8C5;
+            color: #3F4A36;
+        }
+
+        .reset:hover {
+            background-color: #D5C8B2;
+        }
+
+        footer {
+            background-color: #596B43;
+            color: #FFFDF7;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="interactive.css">
+<link rel="stylesheet" href="redesign.css"><link rel="stylesheet" href="theme.css">
+</head>
+
+<body class="theme">
+
+    <header>
+
+        <h1>Borrowing Request</h1>
+
+        <a href="#main-content" class="skip-link">
+            Skip to main content
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="equipment.html">Equipment</a></li>
+                
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <section>
+
+            <h2>Request Equipment</h2>
+
+            <p class="instruction">
+                Please complete the required fields below.
+                Fields marked with an asterisk (*) are required.
+            </p>
+
+
+            <form action="#" method="post">
+
+                <fieldset>
+
+                    <legend>
+                        Student Information
+                    </legend>
+
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Full Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            autocomplete="name"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="student-id">
+                            Student ID *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="student-id"
+                            name="student-id"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address *
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+                </fieldset>
+
+
+                <fieldset>
+
+                    <legend>
+                        Borrowing Information
+                    </legend>
+
+
+                    <div class="form-group">
+
+                        <label for="equipment">
+                            Equipment *
+                        </label>
+
+                        <select
+                            id="equipment"
+                            name="equipment"
+                            required>
+
+                            <option value="">
+                                Select equipment
+                            </option>
+
+                            <option value="laptop">
+                                Laptop
+                            </option>
+
+                            <option value="projector">
+                                Projector
+                            </option>
+
+                            <option value="camera">
+                                Digital Camera
+                            </option>
+
+                            <option value="printer">Printer</option>
+                            <option value="karaoke">Speaker &amp; Microphones</option>
+                            <option value="whiteboard">Mobile Whiteboard</option>
+                            <option value="power-strip">Extension Power Strip</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="borrow-date">
+                            Borrow Date *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="borrow-date"
+                            name="borrow-date"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="return-date">
+                            Return Date *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="return-date"
+                            name="return-date"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="purpose">
+                            Purpose of Borrowing *
+                        </label>
+
+                        <textarea
+                            id="purpose"
+                            name="purpose"
+                            placeholder="Explain why you need the equipment."
+                            required></textarea>
+
+                    </div>
+
+                </fieldset>
+
+
+                <div class="buttons">
+
+                    <button
+                        type="submit"
+                        class="submit">
+                        Submit Request
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="reset">
+                        Clear Form
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            &copy; 2026 Equipment Borrowing System
+        </p>
+
+    </footer>
+
+<script src="script.js"></script>
+</body>
+
+</html>

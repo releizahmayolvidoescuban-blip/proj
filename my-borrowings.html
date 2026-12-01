@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>My Borrowings | School Borrowing System</title><link rel="stylesheet" href="interactive.css"><link rel="stylesheet" href="redesign.css"><link rel="stylesheet" href="theme.css"></head><body class="theme"><header><h1>School Borrowing System</h1><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="equipment.html">Browse Equipment</a></li><li><a href="about.html">About</a></li></ul></nav><div class="auth-nav"></div></header><main id="main-content"><section><span class="eyebrow">MY ACCOUNT</span><h2>My Borrowings</h2><p class="muted">Equipment you have requested or borrowed, and the status of each request.</p><div id="borrow-list"></div></section></main><footer>◈ &nbsp; School Borrowing System &nbsp; · &nbsp; Equip • Learn • Grow</footer><script src="script.js"></script><script>
+document.addEventListener("DOMContentLoaded",async()=>{
+const list=document.getElementById("borrow-list");
+let session=null,mine=[];
+try{session=JSON.parse(localStorage.getItem("schoolBorrowingSession")||"null")}catch(e){}
+if(!session)return;
+try{mine=await apiGet("api/requests.php")}catch(e){list.textContent=e.message;return}
+if(!mine.length){list.innerHTML='<p class="muted">You have no borrowing requests yet.</p>';return}
+mine.sort((a,b)=>Number(b.id)-Number(a.id));
+list.className="borrow-grid";
+mine.forEach(r=>{
+const status=r.status||"Pending";const overdue=isOverdue(r);
+const card=document.createElement("article");card.className="borrow-card";
+card.innerHTML=`<div class="thumb"><img src="images/${escapeHtml(r.equipment)}.png" alt="${escapeHtml(formatEquipment(r.equipment))}"></div><h3>${escapeHtml(formatEquipment(r.equipment))}</h3><dl><dt>Borrow date</dt><dd>${escapeHtml(r.borrowDate||"")}</dd><dt>Return date</dt><dd>${escapeHtml(r.returnDate||"")}</dd><dt>Purpose</dt><dd>${escapeHtml(r.purpose||"")}</dd>${r.returnedOn?`<dt>Returned on</dt><dd>${escapeHtml(r.returnedOn)}</dd>`:""}</dl><div class="badges"><span class="badge ${escapeHtml(status.toLowerCase())}">${escapeHtml(status)}</span>${overdue?'<span class="badge overdue">Overdue</span>':""}</div>`;
+list.appendChild(card);});
+});
+</script></body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Equipment Borrowing System - Equipment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F3EBDD;
+            color: #3F4A36;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #596B43;
+            color: #FFFDF7;
+            padding: 25px 8%;
+        }
+
+        header h1 {
+            margin-bottom: 18px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background-color: #FFFDF7;
+            color: #596B43;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+            top: 10px;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #FFFDF7;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background-color: #849B68;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #596B43;
+            margin-bottom: 25px;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .equipment-card {
+            background-color: #FFFDF7;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(63, 74, 54, 0.10);
+        }
+
+        .equipment-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 9px;
+            margin-bottom: 15px;
+        }
+
+        .equipment-card h3 {
+            color: #596B43;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 5px 12px;
+            background-color: #E0E9D1;
+            color: #3F4A36;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .details-button {
+            display: inline-block;
+            background-color: #6B7D52;
+            color: #FFFDF7;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .details-button:hover,
+        .details-button:focus {
+            background-color: #3F4A36;
+        }
+
+        a:focus {
+            outline: 3px solid #D8B66A;
+            outline-offset: 3px;
+        }
+
+        footer {
+            background-color: #596B43;
+            color: #FFFDF7;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 800px) {
+
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="interactive.css">
+<link rel="stylesheet" href="redesign.css"><link rel="stylesheet" href="theme.css">
+</head>
+
+<body class="theme">
+
+    <header>
+
+        <h1>Available Equipment</h1>
+
+        <a href="#main-content" class="skip-link">
+            Skip to main content
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="equipment.html">Equipment</a></li>
+                
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <section>
+
+            <h2>Equipment List</h2>
+
+            <div class="equipment-grid">
+
+                <article class="equipment-card">
+
+                    <img
+                        src="images/laptop.png"
+                        alt="Black laptop computer used for academic activities">
+
+                    <h3>Laptop</h3>
+
+                    <p>
+                        A laptop available for academic activities
+                        and school projects.
+                    </p>
+
+                    <span class="status">
+                        Available
+                    </span>
+
+                    <br>
+
+                    <a
+                        class="details-button"
+                        href="laptop-details.html">
+                        View Details
+                    </a>
+
+                </article>
+
+
+                <article class="equipment-card">
+
+                    <img
+                        src="images/projector.png"
+                        alt="Classroom projector used for presentations">
+
+                    <h3>Projector</h3>
+
+                    <p>
+                        A projector available for classroom
+                        presentations.
+                    </p>
+
+                    <span class="status">
+                        Available
+                    </span>
+
+                    <br>
+
+                    <a
+                        class="details-button"
+                        href="projector-details.html">
+                        View Details
+                    </a>
+
+                </article>
+
+
+                <article class="equipment-card">
+
+                    <img
+                        src="images/camera.png"
+                        alt="Digital camera used for school projects">
+
+                    <h3>Digital Camera</h3>
+
+                    <p>
+                        A digital camera available for school
+                        projects and activities.
+                    </p>
+
+                    <span class="status">
+                        Available
+                    </span>
+
+                    <br>
+
+                    <a
+                        class="details-button"
+                        href="camera-details.html">
+                        View Details
+                    </a>
+
+                </article>
+
+                <article class="equipment-card"><img src="images/printer.png" alt="All-in-one printer"><h3>Printer</h3><p>Print school documents and learning materials.</p><span class="status">Available</span><br><a class="details-button" href="equipment-detail.html?equipment=printer">View Details</a></article>
+                <article class="equipment-card"><img src="images/karaoke.png" alt="Portable karaoke speaker and microphones"><h3>Speaker &amp; Microphones</h3><p>For school programs, events, and presentations.</p><span class="status">Available</span><br><a class="details-button" href="equipment-detail.html?equipment=karaoke">View Details</a></article>
+                <article class="equipment-card"><img src="images/whiteboard.png" alt="Mobile whiteboard"><h3>Mobile Whiteboard</h3><p>For classroom discussions and group work.</p><span class="status">Available</span><br><a class="details-button" href="equipment-detail.html?equipment=whiteboard">View Details</a></article>
+                <article class="equipment-card"><img src="images/power-strip.png" alt="Extension power strip"><h3>Extension Power Strip</h3><p>Power multiple devices during school activities.</p><span class="status">Available</span><br><a class="details-button" href="equipment-detail.html?equipment=power-strip">View Details</a></article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            &copy; 2026 Equipment Borrowing System
+        </p>
+
+    </footer>
+
+<script src="script.js"></script>
+</body>
+
+</html>
